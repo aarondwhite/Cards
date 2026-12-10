@@ -11,3 +11,6 @@ class Deck():
 
     def get_card_list(self) -> np.ndarray:
         return self.card_list
+
+    def set_card_list(self, card_list: np.ndarray) -> None:
+        self.card_list = card_list
