@@ -20,8 +20,3 @@ class Card:
         suit_index = self.CARD_SUITS.index(self.suit)
         face_index = self.CARD_FACES.index(self.face)
         return (self.CARD_DIVISOR * suit_index) + face_index
-
-    # TODO: Do we need this? Isn't this basically just the draw feature
-    # TODO: from Deck/Shoe?
-    # def get_next_card(self):
-    #     return self.next_card.get_card()

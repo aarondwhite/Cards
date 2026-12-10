@@ -2,11 +2,6 @@ from Card import Card
 from Shoe import Shoe
 from Discard_Pile import Discard_Pile
 
-# bottom = Card(1)
-# top = Card(0, bottom)
-# print(top.get_next_card())
-
-
 
 shoe = Shoe(2)
 discard_pile = Discard_Pile()

@@ -19,11 +19,7 @@ class Shoe:
             deck_counter += 1
 
         combined_cards = np.concatenate(decks_list)
-        self.shuffle_deck(combined_cards)
-
-        # self.rng.shuffle(combined_cards)
-        # self.cards = deque(combined_cards.tolist())
-        
+        self.shuffle_deck(combined_cards)        
 
     def draw(self) -> Card:
         card_value = self.cards.popleft()
@@ -31,6 +27,5 @@ class Shoe:
         return card
 
     def shuffle_deck(self, combined_cards: np.ndarray) -> None:
-        # combined_cards = np.array(self.cards)
         self.rng.shuffle(combined_cards)
         self.cards = deque(combined_cards.tolist())

@@ -11,11 +11,3 @@ class Deck():
 
     def get_card_list(self) -> np.ndarray:
         return self.card_list
-
-    # TODO: Should these two just be left to Shoe?
-    # TODO: Leaning toward yes
-    def draw(self):
-        pass
-
-    def shuffle_deck(self):
-        pass
