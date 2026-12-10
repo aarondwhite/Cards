@@ -10,16 +10,10 @@ class Shoe:
     def __init__(self, num_decks: int) -> None:
         self.num_decks = num_decks
 
-        decks_list = np.empty((self.num_decks, self.NUM_CARDS), dtype=object)
-
-        deck_counter = 0
-        while deck_counter < self.num_decks:
-            deck = Deck()
-            decks_list[deck_counter] = deck.get_card_list()
-            deck_counter += 1
+        decks_list = [Deck().get_card_list() for deck in range(self.num_decks)]
 
         combined_cards = np.concatenate(decks_list)
-        self.shuffle_deck(combined_cards)        
+        self.shuffle_deck(combined_cards)
 
     def draw(self) -> Card:
         card_value = self.cards.popleft()
