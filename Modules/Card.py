@@ -25,3 +25,4 @@ class Card:
 
     def get_card_total(self) -> int:
         return self.TOTALS_MAP[self.face]
+    
