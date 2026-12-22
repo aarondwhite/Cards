@@ -1,6 +1,6 @@
 import numpy as np
 from collections import deque
-from Card import Card
+from modules.card import Card
 
 class Deck():
     rng = np.random.default_rng()

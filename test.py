@@ -1,6 +1,7 @@
-from Card import Card
-from Shoe import Shoe
-from Discard_Pile import Discard_Pile
+from modules.card import Card
+from modules.shoe import Shoe
+from modules.discard_pile import Discard_Pile
+from modules.hand import Hand
 
 
 shoe = Shoe(2)

@@ -1,5 +1,5 @@
 import numpy as np
-from Card import Card
+from modules.card import Card
 from collections import deque
 
 class Discard_Pile:

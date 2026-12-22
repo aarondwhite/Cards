@@ -1,6 +1,6 @@
 import numpy as np
-from Card import Card
-from Deck import Deck
+from modules.card import Card
+from modules.deck import Deck
 from collections import deque
 
 class Shoe:

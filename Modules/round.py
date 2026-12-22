@@ -1,0 +1,36 @@
+import numpy as np
+from modules.card import Card
+from modules.shoe import Shoe
+from modules.discard_pile import Discard_Pile
+from modules.player import Player
+
+class Round:
+    def __init__(
+            self,
+            players: dict[int, Player],
+            shoe: Shoe,
+            discard_pile: Discard_Pile
+        ) -> None:
+        self.players = players
+        self.shoe = shoe
+        self.discard_pile = discard_pile
+
+        self.start_new_hands()
+        for i in range(2):
+            self.deal_cards()
+
+    def start_new_hands(self) -> None:
+        for i in range(len(self.players)):
+            self.players[i].start_new_hand()
+
+    def deal_cards(self) -> None:
+        for i in range(len(self.players)):
+            card = self.shoe.draw()
+            self.players[i].hand.add_card(card)
+
+    def discard_hands(self) -> None:
+        for i in range(len(self.players)):
+            for card_value in self.players[i].hand.get_card_values():
+                self.discard_pile.discard(Card(card_value))
+
+            self.players[i].reset_hand()
