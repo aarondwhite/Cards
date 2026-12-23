@@ -12,6 +12,12 @@ game = Game(num_players, num_decks)
 round = Round(game.get_players(), game.get_shoe(), game.get_discard_pile())
 for i in range(game.get_num_players()):
     hand = round.get_players()[i].get_hand()
+    # print(f'Player {i}: {hand.get_cards()}  Total: {hand.get_total()}')
+
+for i in range(game.get_num_players()):
+    card = round.get_shoe().draw()
+    hand = round.get_players()[i].get_hand()
+    hand.add_card(card)
     print(f'Player {i}: {hand.get_cards()}  Total: {hand.get_total()}')
 
 round.discard_hands()

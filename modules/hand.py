@@ -19,10 +19,10 @@ class Hand:
     def add_card(self, card: Card) -> None:
         face, suit = card.get_card()
 
-        self.add_face_to_faces(face)
         self.cards.append(card.get_card_value())
         self.increment_num_cards()
-        self.increment_total(card)
+        self.increment_total(card, face)
+        self.add_face_to_faces(face)
 
     def get_cards(self) -> np.ndarray:
         return np.fromiter(
@@ -34,8 +34,12 @@ class Hand:
     def get_card_values(self) -> deque:
         return self.cards
 
-    def increment_total(self, card: Card) -> None:
-        card_total = card.get_card_total()
+    def increment_total(self, card: Card, face: str) -> None:
+        if face == self.ACE and self.ACE in self.get_faces():
+            card_total = 1
+        else:
+            card_total = card.get_card_total()
+            
         self.total += card_total
 
     def get_total(self) -> int:

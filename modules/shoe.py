@@ -33,3 +33,6 @@ class Shoe:
 
     def set_num_decks(self, num_decks: int) -> None:
         self.num_decks = num_decks
+
+    def get_card_values(self) -> deque:
+        return self.card_values
