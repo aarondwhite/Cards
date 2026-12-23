@@ -1,21 +1,22 @@
 from modules.card import Card
 from modules.shoe import Shoe
 from modules.discard_pile import Discard_Pile
+from modules.player import Player
 from modules.hand import Hand
+from modules.game import Game
+from modules.round import Round
 
-shoe = Shoe(5)
-hand = Hand()
-discard_pile = Discard_Pile()
+num_players = 2
+num_decks = 2
+game = Game(num_players, num_decks)
+round = Round(game.get_players(), game.get_shoe(), game.get_discard_pile())
+for i in range(game.get_num_players()):
+    hand = round.get_players()[i].get_hand()
+    print(f'Player {i}: {hand.get_cards()}  Total: {hand.get_total()}')
 
-for i in range(2):
-    card = shoe.draw()
-    hand.add_card(card)
+round.discard_hands()
 
-print(hand.get_total(), hand.get_cards(), hand.get_faces())
+print('\n*****HANDS DISCARDED*****\n')
 
-
-
-for card_value in hand.get_card_values():
-    discard_pile.discard(Card(card_value))
-
-print(discard_pile.get_discarded())
+print('Discard Pile:')
+print(game.get_discard_pile().get_discarded())

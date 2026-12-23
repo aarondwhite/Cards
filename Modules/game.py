@@ -13,16 +13,31 @@ class Game:
         self.set_discard_pile()
         self.index_turn = 0
 
+    def set_num_players(self, num_players: int) -> None:
+        self.num_players = num_players
+
+    def get_num_players(self) -> int:
+        return self.num_players
+
     def set_players(self) -> None:
         self.players = {
             i: Player() for i in range(self.num_players)
         }
 
+    def get_players(self) -> dict[int, Player]:
+        return self.players
+
     def set_shoe(self, num_decks: int) -> None:
         self.shoe = Shoe(num_decks)
 
+    def get_shoe(self) -> Shoe:
+        return self.shoe
+
     def set_discard_pile(self) -> None:
-        self.set_discard_pile = Discard_Pile()
+        self.discard_pile = Discard_Pile()
+
+    def get_discard_pile(self) -> Discard_Pile:
+        return self.discard_pile
 
     def incremenet_turn(self) -> None:
         self.index_turn += 1

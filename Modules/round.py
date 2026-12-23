@@ -34,3 +34,12 @@ class Round:
                 self.discard_pile.discard(Card(card_value))
 
             self.players[i].reset_hand()
+
+    def get_players(self) -> dict[int, Player]:
+        return self.players
+
+    def get_shoe(self) -> Shoe:
+        return self.shoe
+
+    def get_discard_pile(self) -> Discard_Pile:
+        return self.discard_pile

@@ -10,6 +10,9 @@ class Player:
     def start_new_hand(self) -> None:
         self.hand = Hand()
 
+    def get_hand(self) -> Hand:
+        return self.hand
+
     def reset_hand(self) -> None:
         self.hand = None
 
