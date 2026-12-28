@@ -4,6 +4,7 @@ from collections import deque
 
 class Hand:
     BLACKJACK = 21
+    HARD_TOTAL_ADJUST = 10
     ACE = 'Ace'
 
     def __init__(self):
@@ -11,18 +12,19 @@ class Hand:
         self.faces = set()
         self.total = 0
         self.num_cards = 0
+        self.natural_blackjack = False
+        self.stay = False
         self.hard_total = False
         self.bust = False
         self.blackjack_total = False
-        self.ace_in_hand = False
 
     def add_card(self, card: Card) -> None:
         face, suit = card.get_card()
 
+        self.add_face_to_faces(face)
         self.cards.append(card.get_card_value())
         self.increment_num_cards()
-        self.increment_total(card, face)
-        self.add_face_to_faces(face)
+        self.increment_total(card)
 
     def get_cards(self) -> np.ndarray:
         return np.fromiter(
@@ -34,13 +36,25 @@ class Hand:
     def get_card_values(self) -> deque:
         return self.cards
 
-    def increment_total(self, card: Card, face: str) -> None:
-        if face == self.ACE and self.ACE in self.get_faces():
-            card_total = 1
-        else:
-            card_total = card.get_card_total()
+    def increment_total(self, card: Card) -> None:
+        face, suit = card.get_card()
+        card_total = card.get_card_total()
+
+        if self.ACE in self.get_faces() and not self.get_hard_total() and self.total + card_total > self.BLACKJACK:
+            self.total -= self.HARD_TOTAL_ADJUST
+            self.set_hard_total(True)
+        elif face == self.ACE and self.get_hard_total():
+            card_total -= self.HARD_TOTAL_ADJUST
             
         self.total += card_total
+
+        self.check_bust()
+
+    def check_bust(self) -> None:
+        if self.total > self.BLACKJACK:
+            self.set_bust(True)
+        else:
+            pass
 
     def get_total(self) -> int:
         return self.total
@@ -51,20 +65,27 @@ class Hand:
     def get_num_cards(self) -> int:
         return self.num_cards
 
+    def get_natural_blackjack(self) -> bool:
+        return self.natural_blackjack
+
+    def set_natural_blackjack(self, natural_blackjack: bool) -> None:
+        self.natural_blackjack = natural_blackjack
+
     def add_face_to_faces(self, face: str) -> None:
         if face not in self.get_faces():
             self.faces.add(face)
-            if face == self.ACE:
-                self.ace_in_hand = True
         else:
             pass
 
     def get_faces(self) -> set:
         return self.faces
 
-    def is_ace_in_hand(self) -> bool:
-        return self.ace_in_hand
+    def get_stay(self) -> bool:
+        return self.stay
 
+    def set_stay(self, stay: bool) -> None:
+        self.stay = stay
+    
     def get_hard_total(self) -> bool:
         return self.hard_total
     

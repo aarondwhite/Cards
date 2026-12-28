@@ -15,9 +15,10 @@ for i in range(game.get_num_players()):
     # print(f'Player {i}: {hand.get_cards()}  Total: {hand.get_total()}')
 
 for i in range(game.get_num_players()):
-    card = round.get_shoe().draw()
-    hand = round.get_players()[i].get_hand()
-    hand.add_card(card)
+    for j in range(2):
+        card = round.get_shoe().draw()
+        hand = round.get_players()[i].get_hand()
+        hand.add_card(card)
     print(f'Player {i}: {hand.get_cards()}  Total: {hand.get_total()}')
 
 round.discard_hands()

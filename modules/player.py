@@ -4,7 +4,6 @@ from modules.hand import Hand
 
 class Player:
     def __init__(self) -> None:
-        self.stay = False
         self.is_dealer = False
 
     def start_new_hand(self) -> None:
@@ -18,6 +17,3 @@ class Player:
 
     def hit(self, card: Card) -> None:
         self.hand.add_card(card)
-
-    def stay(self) -> None:
-        self.stay = True
