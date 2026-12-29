@@ -1,6 +1,7 @@
 import numpy as np
 from modules.card import Card
 from modules.shoe import Shoe
+from modules.seen_cards import Seen_Cards
 from modules.discard_pile import Discard_Pile
 from modules.player import Player
 
@@ -9,15 +10,19 @@ class Round:
             self,
             players: dict[int, Player],
             shoe: Shoe,
+            seen_cards: Seen_Cards,
             discard_pile: Discard_Pile
         ) -> None:
         self.players = players
         self.shoe = shoe
+        self.seen_cards = seen_cards
         self.discard_pile = discard_pile
 
         self.start_new_hands()
         for i in range(2):
             self.deal_cards()
+
+    # TODO: Implement seen_cards functionality to hand initializations and card draws
 
     def start_new_hands(self) -> None:
         for i in range(len(self.players)):
@@ -27,6 +32,7 @@ class Round:
         for i in range(len(self.players)):
             card = self.shoe.draw()
             self.players[i].hand.add_card(card)
+            self.seen_cards.set_seen(card)
 
     def discard_hands(self) -> None:
         for i in range(len(self.players)):
